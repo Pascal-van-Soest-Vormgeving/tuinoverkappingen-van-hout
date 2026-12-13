@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const bron = 'https://merksessie-tuinoverkappingen-ontwerp.pascalvansoest96.chatgpt.site';
-  const map = new URL('/merksessie/', location.origin);
+  const map = new URL('/tuinoverkappingen-van-hout/', location.origin);
   const blad = new URL('blad/', map);
   const bericht = document.getElementById('bericht');
   const opnieuw = document.getElementById('opnieuw');

@@ -1,10 +1,23 @@
-/* Hallmark · component: presentatietoegang · genre: editorial · theme: custom */
-/* De toegangslaag laat het wachtwoordformulier van de ontwerper het scherm vullen. */
-:root{--papier:#faf9f5;--inkt:#202722;--lijn:#747c71;--letter:system-ui,sans-serif}
-html,body{overflow-x:clip;margin:0;min-height:100%;background:var(--papier);color:var(--inkt);font:400 1rem/1.5 var(--letter)}
-main{display:grid;place-items:center;align-content:center;min-height:100vh;min-height:100svh}
-#bericht,noscript{margin:12px 24px;text-align:center}
-button{color:inherit;background:var(--papier);border:1px solid var(--lijn);padding:10px 20px;font:inherit;cursor:pointer}
+/* De toegangslaag: hetzelfde papier en licht als de inlogkaart, zodat wachten, inloggen en openen één scherm blijven. */
+:root{--papier:#f7f6f1;--inkt:#202722;--lijn:#747c71;--letter:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+html,body{overflow-x:clip;margin:0;min-height:100%;background:var(--papier);color:var(--inkt);font:400 1rem/1.5 var(--letter);-webkit-font-smoothing:antialiased}
+body::before,body::after{content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(64px);pointer-events:none}
+body::before{top:-24vmax;left:-18vmax;width:66vmax;height:66vmax;background:radial-gradient(closest-side,rgb(199 216 226/.9),rgb(199 216 226/0))}
+body::after{right:-20vmax;bottom:-28vmax;width:72vmax;height:72vmax;background:radial-gradient(closest-side,rgb(240 226 190/.95),rgb(240 226 190/0))}
+main{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:16px;min-height:100vh;min-height:100svh}
+#bericht,noscript p{display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:26rem;margin:0 24px;padding:13px 24px 13px 18px;border-radius:999px;background:linear-gradient(180deg,rgb(255 255 255/.8),rgb(255 255 255/.56));-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),0 0 0 1px rgb(32 39 34/.06),0 18px 36px -22px rgb(32 39 34/.34);font-weight:500;text-wrap:balance}
+#bericht::before{content:"";flex:none;width:16px;height:16px;border:2px solid rgb(32 39 34/.16);border-top-color:var(--inkt);border-radius:50%}
+/* Een melding met herkans is een uitleg, geen wachtmoment. */
+main:has(#opnieuw:not([hidden])) #bericht{padding:16px 22px;border-radius:22px;text-align:center}
+main:has(#opnieuw:not([hidden])) #bericht::before{content:none}
+button{min-height:46px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(180deg,#353e38,#202722 64%);color:#fbfaf6;font:inherit;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255/.24),0 14px 24px -14px rgb(23 31 25/.7)}
 button:focus-visible{outline:2px solid var(--inkt);outline-offset:3px}
 #toegang{display:block;width:100%;height:100vh;height:100dvh;border:0}
 [hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  #bericht::before{animation:draai .8s linear infinite}
+  #bericht{animation:kom .7s cubic-bezier(.16,1,.3,1) both}
+  @keyframes draai{to{transform:rotate(1turn)}}
+  @keyframes kom{from{opacity:0;transform:translateY(10px)}}
+}
+@media (prefers-reduced-transparency:reduce){#bericht,noscript p{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}

@@ -5,7 +5,7 @@ importScripts('./sessie-opslag.js');
 const bron = 'https://merksessie-tuinoverkappingen-ontwerp.pascalvansoest96.chatgpt.site';
 const portaal = new URL(self.registration.scope);
 const blad = new URL('blad/', portaal);
-const publiekeMappen = new Set(['configurator','deelbeelden','downloads','gids','leesbladen','letters','media','merken','proeven','vendor','winkel']);
+const publiekeMappen = new Set(['configurator','deelbeelden','downloads','gids','leesbladen','letters','media','merkboek','merken','proeven','vendor','winkel']);
 const extraKoppen = ['content-type','content-length','content-range','accept-ranges','content-disposition','last-modified','etag'];
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
